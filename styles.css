@@ -167,3 +167,7 @@ html[data-lens="community"] .contact{background:#2F4A2D}
   .rv{opacity:1;transform:none}
   #hydroPath{stroke-dashoffset:0}
 }
+
+/* Show a section in only one lens */
+html[data-lens="technical"] [data-only="community"],
+html[data-lens="community"] [data-only="technical"]{display:none}
