@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-lens="technical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aysha Naveed | Civil &amp; Environmental Engineering</title>
+  <meta name="description" content="Civil engineering student at NYU Tandon focused on climate resilience and environmental restoration. I ask how a project performs and whom it protects.">
+  <meta name="theme-color" content="#0B2A3C">
+  <!-- Open Graph: replace the URL and image after deploying -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aysha Naveed | Two Lenses on Resilient Engineering">
+  <meta property="og:description" content="How does it perform, and whom does it protect? Civil engineering portfolio, NYU Tandon.">
+  <meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
+  <meta property="og:image" content="https://YOUR-DOMAIN-HERE/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Persistent lens control -->
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Aysha Naveed, top of page">AN<span class="mono">/ portfolio</span></a>
+    <nav aria-label="Sections" class="nav" id="nav"></nav>
+    <div class="lens">
+      <span class="mono lens-label" id="lensLabel">Lens</span>
+      <button id="lensToggle" class="switch" role="switch" aria-checked="false" aria-labelledby="lensLabel lensState">
+        <span class="opt opt-t">Technical</span>
+        <span class="opt opt-c">Community</span>
+        <span class="knob" aria-hidden="true"></span>
+      </button>
+      <span id="lensState" class="sr-only">Technical lens on</span>
+    </div>
+  </header>
+
+  <!-- Water gauge: fills as you scroll -->
+  <aside class="gauge" aria-hidden="true">
+    <div class="gauge-fill" id="gaugeFill"></div>
+    <span class="mono gauge-read" id="gaugeRead">0.0 ft</span>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="mono kicker"><span class="lens-t">SHEET G-00 · NYU TANDON · B.S. CIVIL ENG.</span><span class="lens-c">Staten Island native · NYU Tandon · Class of 2027</span></p>
+        <h1 id="heroName"></h1>
+        <p class="lede" id="heroLine"></p>
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn ghost" id="heroResume" href="resume.pdf" download>Download Resume</a>
+        </div>
+      </div>
+      <figure class="section-art" id="heroArt">
+        <!-- Illustrative cross-section: not site data -->
+        <svg viewBox="0 0 900 320" role="img" aria-label="Illustration of a ground cross-section with soil layers on the left leading to a shoreline with a breakwater, oyster reef, and wetland.">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#0B2A3C" stroke-opacity=".25" stroke-width="1"/></pattern>
+          </defs>
+          <rect x="0" y="120" width="560" height="200" fill="#C9B38A"/>
+          <rect x="0" y="170" width="620" height="60" fill="#A98B5E"/>
+          <rect x="0" y="230" width="700" height="50" fill="#7C6A52"/>
+          <rect x="0" y="280" width="900" height="40" fill="url(#hatch)" stroke="#0B2A3C" stroke-opacity=".3"/>
+          <path d="M0 120 L420 120 Q500 120 560 170 L620 230 L700 280 L900 280 L900 320 L0 320Z" fill="none"/>
+          <path d="M420 120 Q500 125 560 175 L900 175 L900 300 L700 300 L620 235 Z" fill="#1F6C8F" opacity=".85"/>
+          <path d="M560 175 Q640 160 720 175 T900 175" stroke="#EAF1F3" stroke-width="2" fill="none" class="wave"/>
+          <g fill="#3F5E3A">
+            <path d="M380 120 v-26 M392 120 v-34 M404 120 v-22 M416 120 v-30 M428 122 v-20" stroke="#3F5E3A" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g fill="#6F7E86"><polygon points="740,178 790,178 770,142"/><polygon points="700,190 760,190 735,150" opacity=".8"/><polygon points="780,190 840,190 812,150" opacity=".8"/></g>
+          <g fill="#E9DCC0" stroke="#7C6A52"><circle cx="640" cy="236" r="9"/><circle cx="662" cy="248" r="8"/><circle cx="620" cy="248" r="7"/></g>
+          <g class="lens-c art-c"><g fill="#F4EEE3" stroke="#0B2A3C"><path d="M60 120 v-30 l24 -18 l24 18 v30z"/><path d="M130 120 v-26 l20 -16 l20 16 v26z"/><path d="M220 120 v-30 l24 -18 l24 18 v30z"/></g>
+            <text x="40" y="60" class="svgtxt">Who is behind the line?</text>
+            <text x="560" y="130" class="svgtxt">Who is protected, and who is not?</text></g>
+          <g class="lens-t art-t">
+            <line x1="40" y1="120" x2="40" y2="280" stroke="#0B2A3C" stroke-width="2"/>
+            <text x="48" y="150" class="svgtxt">B-1 · fill</text><text x="48" y="205" class="svgtxt">B-1 · silt/clay</text><text x="48" y="258" class="svgtxt">B-1 · dense layer</text>
+            <text x="560" y="122" class="svgtxt">MHW (illustrative)</text><text x="720" y="132" class="svgtxt">breakwater</text><text x="600" y="276" class="svgtxt">reef</text>
+            <text x="330" y="80" class="svgtxt">wetland</text>
+          </g>
+        </svg>
+        <figcaption class="mono">Fig. 0 · Illustrative cross-section. Not site data.</figcaption>
+      </figure>
+    </section>
+
+    <section id="why" class="sec" data-nav="Why">
+      <div class="wrap">
+        <p class="mono sheet">SHEET A-01</p>
+        <h2 id="whyTitle"></h2>
+        <div class="two">
+          <div id="whyStory"></div>
+          <div id="whyPath"></div>
+        </div>
+        <blockquote class="thesis" id="thesis"></blockquote>
+      </div>
+    </section>
+
+    <section id="focus" class="sec alt" data-nav="Focus">
+      <div class="wrap">
+        <p class="mono sheet">SHEET A-02</p>
+        <h2 id="focusTitle"></h2>
+        <p class="lead2" id="focusIntro"></p>
+        <div class="grid4" id="focusGrid"></div>
+        <figure class="hydro">
+          <svg viewBox="0 0 600 140" role="img" aria-label="Illustrative hydrograph line that draws itself as the section enters view.">
+            <g stroke="currentColor" stroke-opacity=".2"><line x1="0" y1="35" x2="600" y2="35"/><line x1="0" y1="70" x2="600" y2="70"/><line x1="0" y1="105" x2="600" y2="105"/></g>
+            <path id="hydroPath" d="M0 120 C60 118 90 112 130 100 S190 20 240 22 S300 90 360 100 S470 112 600 108" fill="none" stroke="#9A431F" stroke-width="3"/>
+          </svg>
+          <figcaption class="mono">Fig. 2 · Illustrative hydrograph shape. Not measured data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="edu" class="sec" data-nav="Education">
+      <div class="wrap">
+        <p class="mono sheet">SHEET B-01</p>
+        <h2 id="eduTitle"></h2>
+        <ol class="timeline" id="eduList"></ol>
+      </div>
+    </section>
+
+    <section id="exp" class="sec alt" data-nav="Experience">
+      <div class="wrap">
+        <p class="mono sheet">SHEET B-02</p>
+        <h2 id="expTitle"></h2>
+        <div class="cards" id="expList"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="sec" data-nav="Projects">
+      <div class="wrap">
+        <p class="mono sheet">SHEET C-01 to C-02</p>
+        <h2 id="projTitle"></h2>
+        <p class="lead2" id="projIntro"></p>
+        <div class="carousel-ctl">
+          <button class="circ" id="prev" aria-label="Previous project">&larr;</button>
+          <span class="mono" id="count" aria-live="polite">1 / 4</span>
+          <button class="circ" id="next" aria-label="Next project">&rarr;</button>
+        </div>
+      </div>
+      <div class="track" id="track" tabindex="0" role="region" aria-label="Project carousel. Use arrow keys to move between projects."></div>
+    </section>
+
+    <section id="lead" class="sec alt" data-nav="Leadership">
+      <div class="wrap">
+        <p class="mono sheet">SHEET D-01</p>
+        <h2 id="leadTitle"></h2>
+        <div class="cards" id="leadList"></div>
+      </div>
+    </section>
+
+    <section id="glass" class="sec glass" data-nav="GLASS">
+      <div class="wrap">
+        <p class="mono sheet">SHEET D-02</p>
+        <h2 id="glassTitle"></h2>
+        <div class="glass-grid" id="glassBody"></div>
+      </div>
+    </section>
+
+    <section id="skills" class="sec" data-nav="Skills">
+      <div class="wrap">
+        <p class="mono sheet">SHEET E-01</p>
+        <h2 id="skillsTitle"></h2>
+        <div class="grid3" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section id="resume" class="sec alt" data-nav="Resume">
+      <div class="wrap">
+        <p class="mono sheet">SHEET E-02</p>
+        <h2 id="resumeTitle"></h2>
+        <div class="resume-box">
+          <iframe src="resume.pdf#view=FitH" title="Aysha Naveed resume preview" loading="lazy"></iframe>
+          <p class="resume-fallback">Preview not loading? Use the download button below.</p>
+        </div>
+        <a class="btn" href="resume.pdf" download>Download Resume (PDF)</a>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" data-nav="Contact">
+      <div class="wrap">
+        <p class="mono sheet">SHEET E-03</p>
+        <h2 id="contactTitle"></h2>
+        <p class="lede" id="contactLine"></p>
+        <div class="cta" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono"><span id="footText"></span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
