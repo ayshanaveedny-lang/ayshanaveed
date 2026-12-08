@@ -13,22 +13,35 @@ const SITE = {
   linkedin: "[PLACEHOLDER URL]",   // replace with full https:// link
   resumeFile: "resume.pdf",
 
-  why: {
-    title: "Why I build.",
-    story: [
-      "In a 2022 conservation and sustainability workshop, I learned about Living Breakwaters, the post-Hurricane Sandy resilience project in my hometown of Staten Island.",
-      "It pairs coastal protection engineering with nature-based habitat restoration.",
-      "Writing about it made me ask how location and funding decide who benefits and who stays vulnerable.",
-      "I want to help communities recover from climate devastation without rebuilding the vulnerabilities that made the damage so severe."
-    ],
-    path: [
-      "Next: a master's in environmental engineering.",
-      "Then: environmental consulting, a public agency, or an environmental protection organization, helping move projects from site investigation, to evaluating alternatives, to implementation.",
-      "My priority is work that responds to community needs and addresses environmental risks that marginalized communities carry disproportionately."
-    ],
+    why: {
+    // Section title, one version per lens
+    title: { t: "About me.", c: "About me, and why I build." },
+    // Left column
+    story: {
+      t: [
+        "I'm a civil engineering student at NYU Tandon, with minors in Environmental Engineering and Public Policy. I graduate in May 2027.",
+        "So far I've worked on site grading and stormwater planning, a coastal-storm evacuation plan for Staten Island, and lab research on pesticide photodegradation and soil mechanics."
+      ],
+      c: [
+        "In a 2022 conservation and sustainability workshop, I learned about Living Breakwaters, the post-Hurricane Sandy resilience project in my hometown of Staten Island.",
+        "It pairs coastal protection engineering with nature-based habitat restoration.",
+        "Writing about it made me ask how location and funding decide who benefits and who stays vulnerable."
+      ]
+    },
+    // Right column
+    path: {
+      t: [
+        "Next: a master's in environmental engineering.",
+        "Then: environmental consulting, a public agency, or an environmental protection organization, helping move projects from site investigation, to evaluating alternatives, to implementation."
+      ],
+      c: [
+        "I want to help communities recover from climate devastation without rebuilding the vulnerabilities that made the damage so severe.",
+        "My priority is work that responds to community needs and addresses environmental risks that marginalized communities carry disproportionately."
+      ]
+    },
     thesis: "Evaluate a project's technical performance AND ask whom it protects, whether it responds to community needs, and what vulnerabilities remain."
   },
-
+   
   focus: {
     title: "Where soil, water, and people meet.",
     intro: "I'm drawn to environmental restoration and climate resilience, and to how soil, water, and ecosystem health connect.",
@@ -221,9 +234,11 @@ function render() {
   $("#heroResume").href = SITE.resumeFile;
 
   // Why
-  $("#whyTitle").textContent = SITE.why.title;
-  setHTML("whyStory", SITE.why.story.map(p => `<p>${mark(p)}</p>`).join(""));
-  setHTML("whyPath", `<h3 class="tag">My path</h3>` + SITE.why.path.map(p => `<p>${mark(p)}</p>`).join(""));
+  setHTML("whyTitle", dual(SITE.why.title.t, SITE.why.title.c));
+  const paras = a => a.map(p => `<p>${mark(p)}</p>`).join("");
+  setHTML("whyStory", `<div class="lens-t">${paras(SITE.why.story.t)}</div><div class="lens-c">${paras(SITE.why.story.c)}</div>`);
+  setHTML("whyPath", `<h3 class="tag"><span class="lens-t">My path</span><span class="lens-c">What I'm working toward</span></h3>
+    <div class="lens-t">${paras(SITE.why.path.t)}</div><div class="lens-c">${paras(SITE.why.path.c)}</div>`);
   setHTML("thesis", mark(SITE.why.thesis));
 
   // Focus
@@ -287,9 +302,15 @@ function render() {
   setHTML("contactLinks", `<a class="btn" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>${li}`);
   $("#footText").textContent = SITE.foot;
 
-  // Nav built from section data-nav
-  setHTML("nav", [...document.querySelectorAll("main section[data-nav]")]
-    .map(s => `<a href="#${s.id}">${s.dataset.nav}</a>`).join(""));
+  
+}
+
+/* ===================== Nav (rebuilds per lens) ===================== */
+function buildNav() {
+  const lens = document.documentElement.dataset.lens;
+  const secs = [...document.querySelectorAll("main section[data-nav]")]
+    .filter(s => !s.dataset.only || s.dataset.only === lens);
+  setHTML("nav", secs.map(s => `<a href="#${s.id}">${s.dataset.nav}</a>`).join(""));
 }
 
 /* ===================== Lens toggle ===================== */
@@ -300,11 +321,36 @@ function initLens() {
     btn.setAttribute("aria-checked", lens === "community");
     state.textContent = lens === "community" ? "Community lens on" : "Technical lens on";
     try { localStorage.setItem("lens", lens); } catch (e) {}
+    buildNav();
   };
   let saved = "technical";
   try { saved = localStorage.getItem("lens") || "technical"; } catch (e) {}
   apply(saved);
   btn.addEventListener("click", () => apply(root.dataset.lens === "technical" ? "community" : "technical"));
+}
+
+/* ===================== Scroll effects ===================== */
+function initScroll() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".rv, .hydro").forEach(el => io.observe(el));
+
+  // Decorative gauge. The "ft" reading is not data.
+  const fill = $("#gaugeFill"), read = $("#gaugeRead");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    fill.style.height = (p * 100).toFixed(1) + "%";
+    read.textContent = (p * 12).toFixed(1) + " ft";
+    const y = scrollY + 120;
+    document.querySelectorAll("#nav a").forEach(a => {
+      const s = $(a.getAttribute("href"));
+      a.classList.toggle("on", s.offsetTop <= y && s.offsetTop + s.offsetHeight > y);
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 /* ===================== Carousel ===================== */
@@ -332,29 +378,6 @@ function initCarousel() {
   count.textContent = `1 / ${cards.length}`;
 }
 
-/* ===================== Scroll effects ===================== */
-function initScroll() {
-  // Reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: .15 });
-  document.querySelectorAll(".rv, .hydro").forEach(el => io.observe(el));
-
-  // Water gauge fills with scroll progress. The "ft" reading is decorative, not data.
-  const fill = $("#gaugeFill"), read = $("#gaugeRead");
-  const links = [...document.querySelectorAll("#nav a")];
-  const secs = links.map(a => $(a.getAttribute("href")));
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? scrollY / max : 0;
-    fill.style.height = (p * 100).toFixed(1) + "%";
-    read.textContent = (p * 12).toFixed(1) + " ft";
-    const y = scrollY + 120;
-    links.forEach((a, i) => a.classList.toggle("on", secs[i].offsetTop <= y && secs[i].offsetTop + secs[i].offsetHeight > y));
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-}
 
 render();
 initLens();
